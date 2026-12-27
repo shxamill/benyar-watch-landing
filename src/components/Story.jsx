@@ -15,7 +15,7 @@ export default function Story() {
             whileInView={{ scale: 1, opacity: 0.5 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 2, ease: "easeOut" }}
-            src="/images/herosection/ezgif-frame-150.png" 
+            src="/images/herosection/ezgif-frame-150.webp" 
             className="w-full h-full object-cover mix-blend-screen" 
             alt="Backdrop" 
          />

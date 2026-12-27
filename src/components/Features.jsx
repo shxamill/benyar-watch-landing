@@ -2,10 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const features = [
-  { title: "Automatic Self-Winding Movement", desc: "Kinetic energy powers the heart of the timepiece.", img: "/images/herosection/ezgif-frame-100.png" },
-  { title: "Skeleton Dial Engineering", desc: "A transparent view into architectural precision.", img: "/images/herosection/ezgif-frame-140.png" },
-  { title: "Genuine Leather Comfort", desc: "Breathable, premium textured strap.", img: "/images/herosection/ezgif-frame-220.png" },
-  { title: "30M Water Resistance", desc: "Engineered for peace of mind against the elements.", img: "/images/herosection/ezgif-frame-060.png" }
+  { title: "Automatic Self-Winding Movement", desc: "Kinetic energy powers the heart of the timepiece.", img: "/images/herosection/ezgif-frame-100.webp" },
+  { title: "Skeleton Dial Engineering", desc: "A transparent view into architectural precision.", img: "/images/herosection/ezgif-frame-140.webp" },
+  { title: "Genuine Leather Comfort", desc: "Breathable, premium textured strap.", img: "/images/herosection/ezgif-frame-220.webp" },
+  { title: "30M Water Resistance", desc: "Engineered for peace of mind against the elements.", img: "/images/herosection/ezgif-frame-060.webp" }
 ];
 
 export default function Features() {

@@ -6,6 +6,8 @@ A React landing-page concept for a BENYAR mechanical watch. The project builds a
 
 **Live demo:** https://anime-watch-swart.vercel.app
 
+![Hero section with the watch on a black background](docs/hero.jpg)
+
 ## Built with
 
 - React 18

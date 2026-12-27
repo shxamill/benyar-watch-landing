@@ -10,7 +10,7 @@ export default function Gift() {
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 2.5, ease: "easeOut" }}
         className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/herosection/ezgif-frame-210.png')" }}
+        style={{ backgroundImage: "url('/images/herosection/ezgif-frame-210.webp')" }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black z-0 pointer-events-none" />
       

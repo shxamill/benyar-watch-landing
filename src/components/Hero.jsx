@@ -39,10 +39,10 @@ export default function Hero() {
     const loadedImages = [];
     let loadedCount = 0;
     
-    // Preload the entire 240 sequence extracted by the user
+    // Preload all 240 frames
     for (let i = 1; i <= 240; i++) {
         const img = new Image();
-        img.src = `/images/herosection/ezgif-frame-${i.toString().padStart(3, '0')}.png`;
+        img.src = `/images/herosection/ezgif-frame-${i.toString().padStart(3, '0')}.webp`;
         loadedImages.push(img);
         
         img.onload = () => {
@@ -76,21 +76,25 @@ export default function Hero() {
     const frameIndex = Math.min(239, Math.max(0, Math.floor(latest * 240)));
     currentFrameRef.current = frameIndex;
     
-    const img = images[frameIndex];
-    if (img && img.complete) {
-      drawImageFit(img, canvasRef.current);
+    // Fall back to the closest earlier frame that has loaded, so fast scrolling
+    // never leaves the canvas empty on a slow connection
+    for (let i = frameIndex; i >= 0; i--) {
+      if (images[i].complete && images[i].naturalWidth > 0) {
+        drawImageFit(images[i], canvasRef.current);
+        break;
+      }
     }
   });
 
   // -----------------------------------------
   // TEXT SEQUENCES (Crossfading flawlessly)
   // -----------------------------------------
-  const text1Op = useTransform(scrollYProgress, [0, 0.05, 0.20, 0.25], [0, 1, 1, 0]);
+  const text1Op = useTransform(scrollYProgress, [0, 0.20, 0.25], [1, 1, 0]);
   const text2Op = useTransform(scrollYProgress, [0.25, 0.3, 0.45, 0.5], [0, 1, 1, 0]);
   const text3Op = useTransform(scrollYProgress, [0.50, 0.55, 0.70, 0.75], [0, 1, 1, 0]);
   const text4Op = useTransform(scrollYProgress, [0.75, 0.8, 0.95, 1], [0, 1, 1, 0]);
 
-  const text1Y = useTransform(scrollYProgress, [0, 0.25], [40, -40]);
+  const text1Y = useTransform(scrollYProgress, [0, 0.25], [0, -40]);
   const text2Y = useTransform(scrollYProgress, [0.25, 0.5], [40, -40]);
   const text3Y = useTransform(scrollYProgress, [0.5, 0.75], [40, -40]);
   const text4Y = useTransform(scrollYProgress, [0.75, 1], [40, -40]);
