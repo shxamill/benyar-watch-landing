@@ -14,7 +14,7 @@ export default function ProductReveal() {
       <div className="sticky top-0 h-screen overflow-hidden flex items-center justify-center">
         <motion.img
           style={{ scale, rotate }}
-          src="/images/herosection/ezgif-frame-130.png"
+          src="/images/herosection/ezgif-frame-130.webp"
           alt="Watch Full Reveal"
           className="absolute max-w-none w-[120vw] md:w-[60vw] object-cover opacity-80 mix-blend-screen"
         />

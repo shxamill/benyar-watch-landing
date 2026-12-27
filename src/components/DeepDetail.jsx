@@ -15,7 +15,7 @@ export default function DeepDetail() {
       <div className="sticky top-0 h-screen overflow-hidden flex items-center justify-center">
         <motion.div 
           style={{ 
-            backgroundImage: "url('/images/herosection/ezgif-frame-050.png')",
+            backgroundImage: "url('/images/herosection/ezgif-frame-050.webp')",
             y: bgY
           }}
           className="absolute inset-0 w-full h-[150%] bg-cover bg-center"
