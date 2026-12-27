@@ -9,14 +9,14 @@ A React landing-page concept for a BENYAR mechanical watch. The project builds a
 ## Built with
 
 - React 18
-- Vite 5
+- Vite 6
 - Framer Motion
 - Tailwind CSS
 - Lucide React
 
 ## Getting started
 
-Use Node.js 20 or later.
+Use Node.js 22 or later.
 
 ~~~bash
 npm ci
