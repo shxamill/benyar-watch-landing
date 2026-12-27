@@ -36,21 +36,20 @@ export default function Hero() {
       canvas.height = window.innerHeight;
     }
 
-    const loadedImages = [];
-    let loadedCount = 0;
-    
-    // Preload all 240 frames
-    for (let i = 1; i <= 240; i++) {
-        const img = new Image();
-        img.src = `/images/herosection/ezgif-frame-${i.toString().padStart(3, '0')}.webp`;
-        loadedImages.push(img);
-        
-        img.onload = () => {
-            loadedCount++;
-            // Draw the very first frame conditionally as soon as it arrives
-            if (i === 1 && canvas) drawImageFit(img, canvas);
-        };
-    }
+    const frameUrl = (i) => `/images/herosection/ezgif-frame-${i.toString().padStart(3, '0')}.webp`;
+    const loadedImages = Array.from({ length: 240 }, () => new Image());
+
+    // Load the opening frame on its own, then the other 239. Requested together,
+    // they share the connection and the first one arrives late.
+    const [first, ...rest] = loadedImages;
+    const loadRest = () => rest.forEach((img, i) => { img.src = frameUrl(i + 2); });
+    first.fetchPriority = 'high';
+    first.onload = () => {
+      if (canvas && currentFrameRef.current === 0) drawImageFit(first, canvas);
+      loadRest();
+    };
+    first.onerror = loadRest;
+    first.src = frameUrl(1);
     setImages(loadedImages);
     
     // Window dynamic resizing listener to recalculate canvas mapping
